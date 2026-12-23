@@ -6,7 +6,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, Segoe UI, Arial, sans-serif; }
 a { color: var(--mint); }
-.muted { color: var(--muted); } .center { display: grid; place-items: center; height: 100vh; }
+.muted { color: var(--muted); } .center { display: grid; place-items: center; min-height: 100vh; }
 .topbar { display: flex; align-items: center; gap: 28px; padding: 14px 28px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
 .brand { font-weight: 700; color: var(--mint); font-size: 18px; }
 .topbar nav { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
@@ -16,7 +16,7 @@ a { color: var(--mint); }
 main { max-width: 1200px; margin: 0 auto; padding: 28px; }
 h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 0 0 14px; }
 .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; gap: 12px; flex-wrap: wrap; }
-.grid { display: grid; gap: 18px; } .g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } .g2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.grid { display: grid; gap: 18px; } .g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } .g2 { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
 .stat .label { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .stat .val { font-size: 30px; font-weight: 700; margin-top: 8px; font-variant-numeric: tabular-nums; }
@@ -38,3 +38,20 @@ td { padding: 12px 8px; border-bottom: 1px solid var(--line); }
 .alert.warning { color: var(--amber); border-color: var(--amber); background: #ffb54714; } .alert.over { color: var(--coral); border-color: var(--coral); background: #ff5d6c14; }
 .error { color: var(--coral); font-size: 14px; margin: 8px 0; } .ok { color: var(--mint); font-size: 14px; margin: 8px 0; }
 .auth { max-width: 400px; margin: 10vh auto; } .auth form { display: grid; gap: 12px; margin-top: 16px; } .auth .brand { font-size: 26px; }
+
+/* Hover aur keyboard focus */
+.btn, .topbar nav a { transition: filter .15s, background-color .15s, color .15s; }
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+.topbar nav a:hover { background: var(--panel2); color: var(--text); }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+tbody tr:hover { background: var(--panel2); }
+.bar > div { transition: width .3s; }
+
+/* Mobile */
+@media (max-width: 600px) {
+  .topbar { padding: 12px 16px; gap: 12px; }
+  main { padding: 16px; }
+  .card { padding: 16px; overflow-x: auto; }
+  .auth { margin: 6vh 16px; }
+}
