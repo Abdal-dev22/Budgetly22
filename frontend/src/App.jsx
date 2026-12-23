@@ -1,4 +1,5 @@
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import { Component } from 'react';
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './auth.jsx';
 import Auth from './pages/Auth.jsx';
 import Dashboard from './pages/Dashboard.jsx';
@@ -6,8 +7,29 @@ import Transactions from './pages/Transactions.jsx';
 import Budgets from './pages/Budgets.jsx';
 import Settings from './pages/Settings.jsx';
 
+// Kisi page mein render error aaye to navbar chalta rahe
+class PageErrorBoundary extends Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="card" role="alert">
+        <h2>Ye page load nahi ho saka</h2>
+        <p className="muted">Page reload karein ya upar se koi doosra page kholein.</p>
+        <button className="btn" onClick={() => window.location.reload()}>Reload</button>
+      </div>
+    );
+  }
+}
+
 function Shell({ children }) {
   const { user, logout } = useAuth();
+  const { pathname } = useLocation();
   return (
     <div className="shell">
       <header className="topbar">
@@ -23,7 +45,9 @@ function Shell({ children }) {
           <button className="btn ghost" onClick={logout}>Log out</button>
         </div>
       </header>
-      <main>{children}</main>
+      <main>
+        <PageErrorBoundary key={pathname}>{children}</PageErrorBoundary>
+      </main>
     </div>
   );
 }
